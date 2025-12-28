@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year Wishes</title>
+    <!-- WhatsApp Logo Icon Library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- DHARMIK THEME STYLING --- */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', serif;
+            /* Deep Religious Maroon Background */
+            background: radial-gradient(circle at center, #600000, #1a0000); 
+            color: #fff;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        /* Firework Canvas (Background) */
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0; /* Behind content */
+        }
+
+        /* Main Card */
+        .container {
+            position: relative;
+            z-index: 10;
+            background: rgba(50, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            padding: 20px;
+            border-radius: 20px;
+            border: 3px solid #FFD700; /* Gold Border */
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.4);
+            max-width: 90%;
+            width: 380px;
+        }
+
+        /* Header Texts */
+        .om-symbol {
+            font-size: 2.5rem;
+            color: #FFD700;
+            text-shadow: 0 0 10px #ff8c00;
+            margin-bottom: 5px;
+        }
+
+        h1 {
+            color: #FFD700;
+            font-size: 2rem;
+            margin: 5px 0;
+            text-shadow: 3px 3px 0px #800000;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sub-text {
+            color: #ffcc00;
+            font-style: italic;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        /* GIF Image */
+        .gif-container img {
+            width: 100%;
+            border-radius: 12px;
+            border: 3px solid #fff;
+            box-shadow: 0 0 25px rgba(255, 140, 0, 0.6);
+        }
+
+        /* WISHING AREA (Name Display) */
+        #wishing-area {
+            margin: 15px 0;
+            min-height: 60px;
+        }
+
+        .sender-name {
+            display: block;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 0 5px #ff0000, 0 0 10px #ff0000, 0 0 20px #FFD700;
+            margin-top: 5px;
+            text-transform: uppercase;
+            animation: textGlow 1s ease-in-out infinite alternate;
+        }
+
+        /* Input & Buttons */
+        .input-box {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 15px;
+            border: 1px solid #FFD700;
+            margin-top: 15px;
+        }
+
+        input[type="text"] {
+            width: 80%;
+            padding: 12px;
+            border-radius: 30px;
+            border: none;
+            outline: none;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        /* Create Button */
+        .create-btn {
+            background: linear-gradient(45deg, #ff8c00, #ff0000);
+            color: white;
+            border: 2px solid #FFD700;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        /* SHARE SECTION (Hidden initially) */
+        #share-section {
+            display: none;
+            margin-top: 15px;
+            border-top: 1px dashed #FFD700;
+            padding-top: 15px;
+            animation: slideDown 0.5s ease;
+        }
+
+        /* Big WhatsApp Button */
+        .whatsapp-main-btn {
+            background-color: #25D366;
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            padding: 12px 20px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 90%;
+            margin: 0 auto;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+            border: 2px solid white;
+            animation: pulseBtn 1.5s infinite;
+        }
+
+        .whatsapp-main-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Copy Link small button */
+        .copy-btn {
+            background: #333;
+            color: #bbb;
+            border: none;
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            border-radius: 5px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        /* Animations */
+        @keyframes textGlow {
+            from { text-shadow: 0 0 10px #ff0000; transform: scale(1); }
+            to { text-shadow: 0 0 25px #ffd700; transform: scale(1.05); }
+        }
+
+        @keyframes pulseBtn {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { transform: scale(1.02); box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fireworks Canvas -->
+    <canvas id="fireworks"></canvas>
+
+    <div class="container">
+        <!-- Dharmik Symbol -->
+        <div class="om-symbol">🕉️ ✨ 🕉️</div>
+        
+        <h1>Happy New Year</h1>
+        <div class="sub-text">Naye Saal Ki Hardik Shubhkamnaye</div>
+
+        <div class="gif-container">
+            <!-- Image same folder me 'new year.gif' naam se honi chahiye -->
+            <img src="new year.gif" alt="Happy New Year Animation">
+        </div>
+
+        <!-- Dynamic Wishing Text -->
+        <div id="wishing-area">
+            <div style="font-size: 1.1rem; color: #ffebcc;">
+                Apna Naam Likhein aur Magic Dekhein! 👇
+            </div>
+        </div>
+
+        <!-- Input Section -->
+        <div class="input-box">
+            <input type="text" id="nameInput" placeholder="Yahan Apna Naam Likhein...">
+            
+            <!-- Generate Button -->
+            <button class="create-btn" onclick="generateLink()">
+                Magic Link Banaye ✨
+            </button>
+
+            <!-- Share Section (Visible after click) -->
+            <div id="share-section">
+                <p style="color: #FFD700; margin-bottom: 10px; font-weight: bold;">
+                    Link Taiyaar Hai! Abhi Share Karein:
+                </p>
+                
+                <!-- WhatsApp Share Button with Logo -->
+                <a href="#" id="waButton" class="whatsapp-main-btn" target="_blank">
+                    <i class="fab fa-whatsapp" style="font-size: 1.5rem;"></i>
+                    <span>WhatsApp Par Bhejein</span>
+                </a>
+
+                <!-- Hidden Input for Copy -->
+                <input type="text" id="hiddenLink" style="display:none;">
+                <button class="copy-btn" onclick="copyLink()">Link Copy Karein</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* --- LOGIC PART --- */
+
+        window.onload = function() {
+            // URL check karna
+            const params = new URLSearchParams(window.location.search);
+            const name = params.get('n');
+            const wishDiv = document.getElementById('wishing-area');
+
+            if (name) {
+                const decodedName = decodeURIComponent(name);
+                // Agar link se aaya hai to ye dikhega
+                wishDiv.innerHTML = `
+                    <div style="color: #ffcc00; font-size: 1rem;">Special Wishes From:</div>
+                    <span class="sender-name">${decodedName}</span>
+                `;
+                document.title = `${decodedName} Wishing You Happy New Year`;
+            } else {
+                // Normal open kiya hai
+                wishDiv.innerHTML = `
+                    <div style="color: #ffcc00; font-size: 1rem;">Welcome to 2026</div>
+                    <span class="sender-name" style="font-size: 1.8rem;">Happy New Year</span>
+                `;
+            }
+
+            // Fireworks start karna
+            startHeavyFireworks();
+        };
+
+        function generateLink() {
+            const name = document.getElementById('nameInput').value.trim();
+            if (!name) {
+                alert("Please enter your name first!");
+                return;
+            }
+
+            // URL banana
+            const baseUrl = window.location.href.split('?')[0];
+            const finalLink = `${baseUrl}?n=${encodeURIComponent(name)}`;
+            const waMessage = `*Happy New Year!* 🎆\n\n${name} ne aapke liye kuch bheja hai, jaldi dekho 👇\n${finalLink}`;
+
+            // Button update karna
+            document.getElementById('hiddenLink').value = finalLink;
+            document.getElementById('waButton').href = `https://wa.me/?text=${encodeURIComponent(waMessage)}`;
+            
+            // Share section dikhana
+            const shareSec = document.getElementById('share-section');
+            shareSec.style.display = "block";
+            
+            // Generate button ko hide kar sakte hain agar chahein, but rehne dete hain
+        }
+
+        function copyLink() {
+            const link = document.getElementById('hiddenLink');
+            link.style.display = 'block';
+            link.select();
+            document.execCommand('copy');
+            link.style.display = 'none';
+            alert("Link copied!");
+        }
+
+        /* --- HEAVY FIREWORKS ANIMATION (3X INCREASED) --- */
+        function startHeavyFireworks() {
+            const canvas = document.getElementById('fireworks');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            let particles = [];
+
+            function Particle(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                // Velocity badha di taaki tezi se faile
+                this.velocity = {
+                    x: (Math.random() - 0.5) * 12, 
+                    y: (Math.random() - 0.5) * 12
+                };
+                this.alpha = 1;
+                this.friction = 0.92;
+                this.gravity = 0.05; // Thoda gravity effect
+            }
+
+            Particle.prototype.draw = function() {
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, Math.random() * 3 + 1, 0, Math.PI * 2, false); // Size random
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+
+            Particle.prototype.update = function() {
+                this.velocity.x *= this.friction;
+                this.velocity.y *= this.friction;
+                this.velocity.y += this.gravity;
+                this.x += this.velocity.x;
+                this.y += this.velocity.y;
+                this.alpha -= 0.015; // Fade out thoda jaldi
+            }
+
+            function animate() {
+                requestAnimationFrame(animate);
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.2)'; // Dark trails
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                particles.forEach((particle, index) => {
+                    if (particle.alpha > 0) {
+                        particle.update();
+                        particle.draw();
+                    } else {
+                        particles.splice(index, 1);
+                    }
+                });
+            }
+
+            // 3X LOGIC: Ek baar me multiple jagah phatega aur jaldi repeat hoga
+            setInterval(() => {
+                // Ek sath 3 alag jagah explosion
+                createExplosion(); 
+                createExplosion();
+                createExplosion();
+            }, 300); // Har 300ms (0.3 second) me blast (Bahut fast)
+
+            function createExplosion() {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * (canvas.height * 0.6); // Sirf upar ke hisse me
+                const color = `hsl(${Math.random() * 360}, 70%, 60%)`;
+                
+                // Particles ki quantity badha di (50 particles per blast)
+                for (let i = 0; i < 50; i++) {
+                    particles.push(new Particle(x, y, color));
+                }
+            }
+
+            animate();
+
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+        }
+    </script>
+</body>
+</html>
